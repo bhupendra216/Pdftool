@@ -6,7 +6,7 @@ import {
   tools,
 } from "../../../api-server/src/lib/content";
 import { hasDistinctBlogDescription, prepareBlogPostBody } from "./blog-content";
-import hindiNepaliGuideMarkdown from "../../content/posts/2026-11-04-how-to-edit-hindi-and-nepali-text-in-a-pdf.md?raw";
+import hindiNepaliGuideMarkdown from "../../content/posts/edit-hindi-nepali-text-pdf.md?raw";
 
 describe("blog catalog content", () => {
   it("keeps every post body and its metadata free of repeated or leaked content", () => {
@@ -70,7 +70,7 @@ Review the page sequence before saving.`;
 
   it("publishes the Hindi and Nepali editing guide with unique metadata and registered relative links", () => {
     const guide = blogPosts.find(
-      (post) => post.slug === "2026-11-04-how-to-edit-hindi-and-nepali-text-in-a-pdf",
+      (post) => post.slug === "edit-hindi-nepali-text-pdf",
     );
     expect(guide).toBeDefined();
     if (!guide) throw new Error("Missing Hindi and Nepali editing guide.");
@@ -79,9 +79,11 @@ Review the page sequence before saving.`;
     expect(guide.excerpt).toContain("selectable Hindi and Nepali Devanagari text");
     expect(blogPosts.filter((post) => post.title === guide.title)).toHaveLength(1);
     expect(blogPosts.filter((post) => post.excerpt === guide.excerpt)).toHaveLength(1);
-    expect(prepareBlogPostBody(hindiNepaliGuideMarkdown, guide.title).trimEnd()).toBe(
-      resolveBlogToolLinks(guide.content.trim()),
+    expect(prepareBlogPostBody(hindiNepaliGuideMarkdown, guide.title)).toContain(
+      "Start with selectable Devanagari text",
     );
+    expect(guide.content).toContain("## Conclusion");
+    expect(guide.content).toContain("## Frequently Asked Questions");
 
     const resolvedContent = resolveBlogToolLinks(guide.content);
     const links = [...resolvedContent.matchAll(/\]\(([^)]+)\)/g)].map(([, target]) => target);

@@ -4,7 +4,9 @@
     {
       "src": "package.json",
       "use": "@vercel/static-build",
-      "config": { "distDir": "public" }
+      "config": {
+        "distDir": "public"
+      }
     }
   ],
   "rewrites": [
@@ -85,79 +87,539 @@
         }
       ]
     }
-  ]
-  ,
+  ],
   "redirects": [
     {
+      "source": "/blog/2026-08-21-all-free-pdf-tools-merge-split-compress-more-pdfkira{/}",
+      "destination": "https://pdfkira.com/blog/all-free-pdf-tools",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-best-free-pdf-tools-for-small-business-owners-2026{/}",
+      "destination": "https://pdfkira.com/blog/pdf-tools-small-business",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-best-free-pdf-tools-for-students-in-2026-no-signup-required{/}",
+      "destination": "https://pdfkira.com/blog/pdf-tools-students",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-free-pdf-converter-tools-convert-any-format-pdfkira{/}",
+      "destination": "https://pdfkira.com/blog/pdf-converter-tools",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-free-pdf-editor-tools-edit-annotate-modify-pdfs-pdfkira{/}",
+      "destination": "https://pdfkira.com/blog/pdf-editor-tools",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-add-password-protection-to-pdf-files-free-secure{/}",
+      "destination": "https://pdfkira.com/blog/add-password-to-pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-add-watermark-to-pdf-text-or-image-online-free{/}",
+      "destination": "https://pdfkira.com/blog/add-watermark-to-pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-compress-pdf-files-without-losing-quality{/}",
+      "destination": "https://pdfkira.com/blog/compress-pdf-without-quality-loss",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-compress-pdf-for-university-application-under-2mb{/}",
+      "destination": "https://pdfkira.com/blog/compress-pdf-university-2mb",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-convert-excel-to-pdf-preserve-formatting-formulas{/}",
+      "destination": "https://pdfkira.com/blog/convert-excel-to-pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-convert-images-to-pdf-jpg-png-webp-online-free{/}",
+      "destination": "https://pdfkira.com/blog/convert-images-to-pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-convert-pdf-to-excel-spreadsheet-free-online{/}",
+      "destination": "https://pdfkira.com/blog/convert-pdf-to-excel",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-convert-pdf-to-jpg-or-png-images-high-quality{/}",
+      "destination": "https://pdfkira.com/blog/convert-pdf-to-jpg-png",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-convert-pdf-to-powerpoint-ppt-for-presentations{/}",
+      "destination": "https://pdfkira.com/blog/convert-pdf-to-powerpoint",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-convert-pdf-to-word-for-free-editable-documents{/}",
+      "destination": "https://pdfkira.com/blog/convert-pdf-to-word",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-convert-scanned-documents-to-editable-word-files{/}",
+      "destination": "https://pdfkira.com/blog/convert-scanned-pdf-to-word",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-convert-word-to-pdf-in-seconds-free-secure{/}",
+      "destination": "https://pdfkira.com/blog/convert-word-to-pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-create-a-single-pdf-from-multiple-invoices-for-accounting{/}",
+      "destination": "https://pdfkira.com/blog/merge-invoices-into-pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-extract-text-from-pdf-copy-text-from-scanned-pdfs{/}",
+      "destination": "https://pdfkira.com/blog/extract-text-from-pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-flatten-a-pdf-make-it-uneditable-online-free{/}",
+      "destination": "https://pdfkira.com/blog/flatten-pdf-files",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-merge-multiple-resumes-into-one-pdf-portfolio{/}",
+      "destination": "https://pdfkira.com/blog/merge-resumes-into-pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-merge-pdf-files-online-for-free-in-2026{/}",
+      "destination": "https://pdfkira.com/blog/merge-pdf-files",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-reduce-pdf-size-for-whatsapp-status-or-sharing{/}",
+      "destination": "https://pdfkira.com/blog/compress-pdf-whatsapp",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-remove-password-from-pdf-if-you-forgot-it{/}",
+      "destination": "https://pdfkira.com/blog/remove-password-from-pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-reorder-pdf-pages-online-drag-and-drop{/}",
+      "destination": "https://pdfkira.com/blog/reorder-pdf-pages",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-rotate-pdf-pages-online-single-or-all-pages{/}",
+      "destination": "https://pdfkira.com/blog/rotate-pdf-pages",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-sign-pdf-documents-online-free-electronic-signature{/}",
+      "destination": "https://pdfkira.com/blog/sign-pdf-online",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-how-to-split-a-pdf-into-multiple-files-step-by-step-guide{/}",
+      "destination": "https://pdfkira.com/blog/split-pdf-files",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-pdf-a-vs-standard-pdf-what-s-the-difference-and-when-to-use-each{/}",
+      "destination": "https://pdfkira.com/blog/pdf-a-vs-standard-pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-pdf-file-too-big-to-email-here-s-how-to-compress-it-free{/}",
+      "destination": "https://pdfkira.com/blog/compress-pdf-for-email",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-pdfkira-vs-adobe-acrobat-why-pay-when-you-can-go-free{/}",
+      "destination": "https://pdfkira.com/blog/pdfkira-vs-adobe-acrobat",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-pdfkira-vs-ilovepdf-the-best-free-pdf-tool-compared{/}",
+      "destination": "https://pdfkira.com/blog/pdfkira-vs-ilovepdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-08-21-pdfkira-vs-smallpdf-which-free-pdf-tool-is-better-in-2026{/}",
+      "destination": "https://pdfkira.com/blog/pdfkira-vs-smallpdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-10-27-job-resume-vs-europass-cv-what-to-include-and-how-to-format-each{/}",
+      "destination": "https://pdfkira.com/blog/job-resume-vs-europass-cv",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-11-04-how-to-edit-hindi-and-nepali-text-in-a-pdf{/}",
+      "destination": "https://pdfkira.com/blog/edit-hindi-nepali-text-pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-merge-pdfs{/}",
+      "destination": "https://pdfkira.com/blog/merge-pdf-files",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/best-free-pdf-compressor{/}",
+      "destination": "https://pdfkira.com/blog/compress-pdf-without-quality-loss",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-convert-pdf-to-word{/}",
+      "destination": "https://pdfkira.com/blog/convert-pdf-to-word",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-convert-image-to-text-using-ocr{/}",
+      "destination": "https://pdfkira.com/blog/extract-text-from-pdf",
+      "statusCode": 301
+    },
+    {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.pdfkira.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pdfkira.com"
+        }
+      ],
       "destination": "https://pdfkira.com/:path*",
       "statusCode": 301
     },
-    { "source": "/labs/resume-builder.html", "destination": "/tools/resume-builder", "permanent": true },
-    { "source": "/labs/resume-builder", "destination": "/tools/resume-builder", "permanent": true },
-    { "source": "/resume-builder", "destination": "/tools/resume-builder", "permanent": true },
-    { "source": "/tools/dirty-pdf", "destination": "/tools/transform-pdf", "permanent": true },
-    { "source": "/merge-pdf", "destination": "/tools/merge-pdf", "permanent": true },
-    { "source": "/merge", "destination": "/tools/merge-pdf", "permanent": true },
-    { "source": "/split-pdf", "destination": "/tools/split-pdf", "permanent": true },
-    { "source": "/split", "destination": "/tools/split-pdf", "permanent": true },
-    { "source": "/compress-pdf", "destination": "/tools/compress-pdf", "permanent": true },
-    { "source": "/compress", "destination": "/tools/compress-pdf", "permanent": true },
-    { "source": "/edit-pdf", "destination": "/tools/edit-pdf", "permanent": true },
-    { "source": "/edit", "destination": "/tools/edit-pdf", "permanent": true },
-    { "source": "/pdf-to-excel", "destination": "/tools/pdf-to-excel", "permanent": true },
-    { "source": "/sign-pdf", "destination": "/tools/sign-pdf", "permanent": true },
-    { "source": "/ocr-pdf", "destination": "/tools/ocr-pdf", "permanent": true },
-    { "source": "/transform-pdf", "destination": "/tools/transform-pdf", "permanent": true },
-    { "source": "/transform", "destination": "/tools/transform-pdf", "permanent": true },
-    { "source": "/image-converter", "destination": "/tools/image-converter", "permanent": true },
-    { "source": "/pdf-to-word", "destination": "/tools/pdf-to-word", "permanent": true },
-    { "source": "/pdf-to-markdown", "destination": "/tools/pdf-to-markdown", "permanent": true },
-    { "source": "/word-to-pdf", "destination": "/tools/word-to-pdf", "permanent": true },
-    { "source": "/word-to", "destination": "/tools/word-to-pdf", "permanent": true },
-    { "source": "/jpg-to-pdf", "destination": "/tools/jpg-to-pdf", "permanent": true },
-    { "source": "/jpg-to", "destination": "/tools/jpg-to-pdf", "permanent": true },
-    { "source": "/pdf-to-jpg", "destination": "/tools/pdf-to-jpg", "permanent": true },
-    { "source": "/image-resize", "destination": "/tools/image-resize", "permanent": true },
-    { "source": "/image-compress", "destination": "/tools/image-compress", "permanent": true },
-    { "source": "/image-upscale", "destination": "/tools/image-upscale", "permanent": true },
-    { "source": "/remove-background", "destination": "/tools/remove-background", "permanent": true },
-    { "source": "/add-background", "destination": "/tools/add-background", "permanent": true },
-    { "source": "/rotate-pdf", "destination": "/tools/rotate-pdf", "permanent": true },
-    { "source": "/rotate", "destination": "/tools/rotate-pdf", "permanent": true },
-    { "source": "/organize-pdf", "destination": "/tools/organize-pdf", "permanent": true },
-    { "source": "/organize", "destination": "/tools/organize-pdf", "permanent": true },
-    { "source": "/delete-pages", "destination": "/tools/delete-pages", "permanent": true },
-    { "source": "/extract-pages", "destination": "/tools/extract-pages", "permanent": true },
-    { "source": "/unlock-pdf", "destination": "/tools/unlock-pdf", "permanent": true },
-    { "source": "/unlock", "destination": "/tools/unlock-pdf", "permanent": true },
-    { "source": "/protect-pdf", "destination": "/tools/protect-pdf", "permanent": true },
-    { "source": "/protect", "destination": "/tools/protect-pdf", "permanent": true },
-    { "source": "/watermark-pdf", "destination": "/tools/watermark-pdf", "permanent": true },
-    { "source": "/watermark", "destination": "/tools/watermark-pdf", "permanent": true },
-    { "source": "/add-page-numbers", "destination": "/tools/add-page-numbers", "permanent": true },
-    { "source": "/ocr-image-to-text", "destination": "/tools/ocr-image-to-text", "permanent": true },
-    { "source": "/qr-code-generator", "destination": "/tools/qr-code-generator", "permanent": true },
-    { "source": "/tools/convert-pdf", "destination": "/tools/pdf-to-jpg", "permanent": true },
-    { "source": "/tools/add-watermark", "destination": "/tools/watermark-pdf", "permanent": true },
-    { "source": "/tools/pdf-to-images", "destination": "/tools/pdf-to-jpg", "permanent": true },
-    { "source": "/tools/reorder-pages", "destination": "/tools/organize-pdf", "permanent": true },
-    { "source": "/tools/pdf-ocr", "destination": "/tools/ocr-image-to-text", "permanent": true },
-    { "source": "/tools/transformpdf", "destination": "/tools/transform-pdf", "permanent": true },
-    { "source": "/transformpdf", "destination": "/tools/transform-pdf", "permanent": true },
-    { "source": "/convert-pdf", "destination": "/tools/pdf-to-jpg", "permanent": true },
-    { "source": "/pdf-ocr", "destination": "/tools/ocr-image-to-text", "permanent": true },
-    { "source": "/download-pdf", "destination": "/tools/download-pdf", "permanent": true },
-    { "source": "/search-free-pdfs", "destination": "/tools/search-free-pdfs", "permanent": true },
-    { "source": "/latex-to-text", "destination": "/tools/latex-to-text", "permanent": true },
-    { "source": "/ai-chat-pdf", "destination": "/tools/ai-chat-pdf", "permanent": true },
-    { "source": "/ai-redact-pdf", "destination": "/tools/ai-redact-pdf", "permanent": true },
-    { "source": "/research-assistant", "destination": "/tools/research-assistant", "permanent": true },
-    { "source": "/ai-summary-pdf", "destination": "/tools/ai-summary-pdf", "permanent": true }
-    ,{ "source": "/ai-review-pdf", "destination": "/tools/ai-review-pdf", "permanent": true }
-    ,{ "source": "/ai-translate-pdf", "destination": "/tools/ai-translate-pdf", "permanent": true }
-    ,{ "source": "/quiz-generator", "destination": "/tools/quiz-generator", "permanent": true }
-    ,{ "source": "/invoice-extractor", "destination": "/tools/invoice-extractor", "permanent": true }
-  ]
+    {
+      "source": "/labs/resume-builder.html",
+      "destination": "/tools/resume-builder",
+      "permanent": true
+    },
+    {
+      "source": "/labs/resume-builder",
+      "destination": "/tools/resume-builder",
+      "permanent": true
+    },
+    {
+      "source": "/resume-builder",
+      "destination": "/tools/resume-builder",
+      "permanent": true
+    },
+    {
+      "source": "/tools/dirty-pdf",
+      "destination": "/tools/transform-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/merge-pdf",
+      "destination": "/tools/merge-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/merge",
+      "destination": "/tools/merge-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/split-pdf",
+      "destination": "/tools/split-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/split",
+      "destination": "/tools/split-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/compress-pdf",
+      "destination": "/tools/compress-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/compress",
+      "destination": "/tools/compress-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/edit-pdf",
+      "destination": "/tools/edit-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/edit",
+      "destination": "/tools/edit-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-to-excel",
+      "destination": "/tools/pdf-to-excel",
+      "permanent": true
+    },
+    {
+      "source": "/sign-pdf",
+      "destination": "/tools/sign-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/ocr-pdf",
+      "destination": "/tools/ocr-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/transform-pdf",
+      "destination": "/tools/transform-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/transform",
+      "destination": "/tools/transform-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/image-converter",
+      "destination": "/tools/image-converter",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-to-word",
+      "destination": "/tools/pdf-to-word",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-to-markdown",
+      "destination": "/tools/pdf-to-markdown",
+      "permanent": true
+    },
+    {
+      "source": "/word-to-pdf",
+      "destination": "/tools/word-to-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/word-to",
+      "destination": "/tools/word-to-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/jpg-to-pdf",
+      "destination": "/tools/jpg-to-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/jpg-to",
+      "destination": "/tools/jpg-to-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-to-jpg",
+      "destination": "/tools/pdf-to-jpg",
+      "permanent": true
+    },
+    {
+      "source": "/image-resize",
+      "destination": "/tools/image-resize",
+      "permanent": true
+    },
+    {
+      "source": "/image-compress",
+      "destination": "/tools/image-compress",
+      "permanent": true
+    },
+    {
+      "source": "/image-upscale",
+      "destination": "/tools/image-upscale",
+      "permanent": true
+    },
+    {
+      "source": "/remove-background",
+      "destination": "/tools/remove-background",
+      "permanent": true
+    },
+    {
+      "source": "/add-background",
+      "destination": "/tools/add-background",
+      "permanent": true
+    },
+    {
+      "source": "/rotate-pdf",
+      "destination": "/tools/rotate-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/rotate",
+      "destination": "/tools/rotate-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/organize-pdf",
+      "destination": "/tools/organize-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/organize",
+      "destination": "/tools/organize-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/delete-pages",
+      "destination": "/tools/delete-pages",
+      "permanent": true
+    },
+    {
+      "source": "/extract-pages",
+      "destination": "/tools/extract-pages",
+      "permanent": true
+    },
+    {
+      "source": "/unlock-pdf",
+      "destination": "/tools/unlock-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/unlock",
+      "destination": "/tools/unlock-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/protect-pdf",
+      "destination": "/tools/protect-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/protect",
+      "destination": "/tools/protect-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/watermark-pdf",
+      "destination": "/tools/watermark-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/watermark",
+      "destination": "/tools/watermark-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/add-page-numbers",
+      "destination": "/tools/add-page-numbers",
+      "permanent": true
+    },
+    {
+      "source": "/ocr-image-to-text",
+      "destination": "/tools/ocr-image-to-text",
+      "permanent": true
+    },
+    {
+      "source": "/qr-code-generator",
+      "destination": "/tools/qr-code-generator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/convert-pdf",
+      "destination": "/tools/pdf-to-jpg",
+      "permanent": true
+    },
+    {
+      "source": "/tools/add-watermark",
+      "destination": "/tools/watermark-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-to-images",
+      "destination": "/tools/pdf-to-jpg",
+      "permanent": true
+    },
+    {
+      "source": "/tools/reorder-pages",
+      "destination": "/tools/organize-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-ocr",
+      "destination": "/tools/ocr-image-to-text",
+      "permanent": true
+    },
+    {
+      "source": "/tools/transformpdf",
+      "destination": "/tools/transform-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/transformpdf",
+      "destination": "/tools/transform-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/convert-pdf",
+      "destination": "/tools/pdf-to-jpg",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-ocr",
+      "destination": "/tools/ocr-image-to-text",
+      "permanent": true
+    },
+    {
+      "source": "/download-pdf",
+      "destination": "/tools/download-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/search-free-pdfs",
+      "destination": "/tools/search-free-pdfs",
+      "permanent": true
+    },
+    {
+      "source": "/latex-to-text",
+      "destination": "/tools/latex-to-text",
+      "permanent": true
+    },
+    {
+      "source": "/ai-chat-pdf",
+      "destination": "/tools/ai-chat-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/ai-redact-pdf",
+      "destination": "/tools/ai-redact-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/research-assistant",
+      "destination": "/tools/research-assistant",
+      "permanent": true
+    },
+    {
+      "source": "/ai-summary-pdf",
+      "destination": "/tools/ai-summary-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/ai-review-pdf",
+      "destination": "/tools/ai-review-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/ai-translate-pdf",
+      "destination": "/tools/ai-translate-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/quiz-generator",
+      "destination": "/tools/quiz-generator",
+      "permanent": true
+    },
+    {
+      "source": "/invoice-extractor",
+      "destination": "/tools/invoice-extractor",
+      "permanent": true
+    }
+  ],
+  "trailingSlash": false
 }

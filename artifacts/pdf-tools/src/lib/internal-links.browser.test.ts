@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   blogPosts,
+  blogSlugRedirects,
   getCanonicalToolPaths,
   getToolPath,
+  resolveBlogPostSlug,
   resolveBlogToolLinks,
   tools,
 } from "../../../api-server/src/lib/content";
@@ -30,6 +32,16 @@ const staticRoutes = new Set([
 ]);
 
 describe("internal links", () => {
+  it("resolves every previous blog URL directly to a current slug", () => {
+    const currentSlugs = new Set(blogPosts.map((post) => post.slug));
+    for (const [oldSlug, newSlug] of Object.entries(blogSlugRedirects)) {
+      expect(currentSlugs.has(newSlug)).toBe(true);
+      expect(resolveBlogPostSlug(oldSlug)).toBe(newSlug);
+      expect(blogSlugRedirects[newSlug]).toBeUndefined();
+    }
+    expect(Object.keys(blogSlugRedirects).filter((slug) => /^2026-\d{2}-\d{2}-/.test(slug))).toHaveLength(35);
+  });
+
   it("uses only relative, registered, canonical links in every blog body", () => {
     for (const post of blogPosts) {
       for (const [, target] of post.content.matchAll(/\]\(([^)]+)\)/g)) {

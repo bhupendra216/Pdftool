@@ -14,17 +14,31 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
+          cache: pnpm
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
 
       - name: Install dependencies
-        run: npm install
+        run: pnpm install --frozen-lockfile
       - name: Build frontend
-        run: cd artifacts/pdf-tools && npm run build
+        run: pnpm --dir artifacts/pdf-tools run build
         # This creates dist/public/index.html with asset hashes
 
-      - name: Generate SEO files
-        run: npx tsx scripts/generate-seo.ts
-        # This reads dist/public/index.html and generates static pages WITH React bundles
+      - name: Build API server
+        run: pnpm --dir artifacts/api-server run build
+
+      - name: Sync generated static files
+        run: pnpm run copy-dist
+
+      - name: Verify sitemap and blog pages
+        run: pnpm run verify:sitemap
+
+      - name: Test blog redirects
+        run: pnpm --dir scripts exec tsx ./test-blog-redirects.ts
 
       - name: Validate SEO files
         run: node scripts/validate-seo.js

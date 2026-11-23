@@ -5,6 +5,7 @@ import { marked } from 'marked';
 import {
   blogPosts,
   getCanonicalToolPaths,
+  getShortBlogTitle,
   getToolPath,
   resolveBlogToolLinks,
   resumeBuilderSeo,
@@ -148,6 +149,39 @@ function blogDescription(article: (typeof blogPosts)[number]) {
   return firstParagraph.length > 160 ? `${firstParagraph.slice(0, 157).trimEnd()}...` : firstParagraph;
 }
 
+function blogFaqItems(article: (typeof blogPosts)[number]) {
+  const markdown = blogMarkdown(article);
+  const headings = [...markdown.matchAll(/^(#{1,6})\s+(.+?)\s*$/gm)];
+  const faqHeading = headings.find((heading) =>
+    heading[1].length <= 2 && /^(?:frequently asked questions|faqs?)$/i.test(heading[2].trim()),
+  );
+  if (!faqHeading || faqHeading.index === undefined) return [];
+
+  const sectionStart = faqHeading.index + faqHeading[0].length;
+  const nextSection = headings.find(
+    (heading) => heading.index !== undefined && heading.index >= sectionStart && heading[1].length <= 2,
+  );
+  const sectionEnd = nextSection?.index ?? markdown.length;
+  const section = markdown.slice(sectionStart, sectionEnd);
+  const questions = [...section.matchAll(/^#{3,6}\s+(.+?)\s*$/gm)];
+
+  return questions.flatMap((question, index) => {
+    const answerStart = (question.index ?? 0) + question[0].length;
+    const answerEnd = questions[index + 1]?.index ?? section.length;
+    const text = section
+      .slice(answerStart, answerEnd)
+      .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/[`*_~]/g, '')
+      .replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const name = question[1].replace(/[`*_~]/g, '').trim();
+    return name && text ? [{ question: name, answer: text }] : [];
+  });
+}
+
 function renderBlogArticleBody(article: (typeof blogPosts)[number]) {
   const markdown = resolveBlogToolLinks(blogMarkdown(article));
   const articleHtml = String(marked.parse(markdown));
@@ -164,6 +198,14 @@ function renderBlogArticleBody(article: (typeof blogPosts)[number]) {
       return tool ? `<li><a href="${getToolPath(slug)}">${escapeHtml(tool.name)}</a> — ${escapeHtml(tool.shortDescription)}</li>` : '';
     }).join('')}</ul></section>`
     : '';
+  const relatedPosts = (article.relatedSlugs ?? [])
+    .map((slug) => blogPosts.find((post) => post.slug === slug))
+    .filter((post): post is (typeof blogPosts)[number] => post !== undefined);
+  const relatedGuides = relatedPosts.length
+    ? `<section aria-labelledby="related-guides-heading"><h2 id="related-guides-heading">Related guides</h2><ul>${relatedPosts.map((post) =>
+      `<li><a href="/blog/${encodeURIComponent(post.slug)}">${escapeHtml(getShortBlogTitle(post.title))}</a></li>`,
+    ).join('')}</ul></section>`
+    : '';
 
   return `<article>
   <div class="article-meta">
@@ -173,6 +215,7 @@ function renderBlogArticleBody(article: (typeof blogPosts)[number]) {
     ${updatedDate ? `<span>Updated ${escapeHtml(updatedDate)}</span>` : ''}
   </div>
   <div class="article-content">${articleHtml}</div>
+  ${relatedGuides}
   ${toolCtas}
   <footer>
     <p>Published: <time datetime="${escapeHtml(article.publishedAt)}">${escapeHtml(publishedDate)}</time></p>
@@ -785,14 +828,24 @@ function renderEditorialPageHtml(
     body: string;
     heading?: string;
     jsonLd?: Record<string, unknown>;
+    additionalJsonLd?: Record<string, unknown>[];
+    ogType?: 'article' | 'website';
+    ogImage?: string;
   },
   assets: { jsPath: string; cssPath: string },
 ) {
   const canonical = `${siteUrl}${page.path}`;
   const title = page.title.endsWith('| PDFKira') ? page.title : `${page.title} | PDFKira`;
-  const jsonLd = page.jsonLd
-    ? `<script id="structured-data-jsonld" type="application/ld+json">${JSON.stringify(page.jsonLd).replace(/</g, '\\u003c')}</script>`
-    : '';
+  const schemas = [page.jsonLd, ...(page.additionalJsonLd ?? [])].filter(
+    (schema): schema is Record<string, unknown> => Boolean(schema),
+  );
+  const jsonLd = schemas
+    .map((schema, index) => {
+      const id = index === 0 ? 'structured-data-jsonld' : `additional-structured-data-jsonld-${index}`;
+      return `<script id="${id}" type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
+    })
+    .join('\n');
+  const ogImage = page.ogImage || `${siteUrl}/og/logo.webp`;
   return `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -804,14 +857,14 @@ function renderEditorialPageHtml(
     <link rel="canonical" href="${canonical}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(page.description)}" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="${page.ogType || 'website'}" />
     <meta property="og:url" content="${canonical}" />
-    <meta property="og:image" content="${siteUrl}/og/logo.webp" />
+    <meta property="og:image" content="${escapeHtml(ogImage)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(page.description)}" />
     <meta name="twitter:url" content="${canonical}" />
-    <meta name="twitter:image" content="${siteUrl}/og/logo.webp" />
+    <meta name="twitter:image" content="${escapeHtml(ogImage)}" />
 ${jsonLd ? `    ${jsonLd}\n` : ''}    <link rel="stylesheet" href="${assets.cssPath}" />
     <style>${SEO_FALLBACK_STYLE}</style>
   </head>
@@ -946,6 +999,7 @@ function getStaticPages() {
 
   const articles = blogPosts.map((post) => {
     const canonical = `${siteUrl}/blog/${encodeURIComponent(post.slug)}`;
+    const faqs = blogFaqItems(post);
     return {
       path: `/blog/${encodeURIComponent(post.slug)}`,
       title: post.title,
@@ -961,6 +1015,15 @@ function getStaticPages() {
           name: 'PDFKira',
           url: siteUrl,
         },
+        publisher: {
+          '@type': 'Organization',
+          name: 'PDFKira',
+          url: siteUrl,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${siteUrl}/og/logo.webp`,
+          },
+        },
         datePublished: post.publishedAt,
         dateModified: post.updatedAt || post.publishedAt,
         mainEntityOfPage: {
@@ -969,6 +1032,22 @@ function getStaticPages() {
         },
         image: resolveAbsoluteImageUrl(post.coverImage, `${siteUrl}/og/logo.webp`),
       },
+      additionalJsonLd: faqs.length
+        ? [{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.answer,
+              },
+            })),
+          }]
+        : [],
+      ogType: 'article' as const,
+      ogImage: resolveAbsoluteImageUrl(post.coverImage, `${siteUrl}/og/logo.webp`),
     };
   });
 
@@ -1298,7 +1377,7 @@ function verifyGeneratedSeo(
         throw new Error('Edit PDF does not link to the registered OCR PDF tool.');
       }
 
-      const editBlogSlug = '2026-11-04-how-to-edit-hindi-and-nepali-text-in-a-pdf';
+      const editBlogSlug = 'edit-hindi-nepali-text-pdf';
       const editBlogUrl = `${siteUrl}/blog/${editBlogSlug}`;
       if (!sitemap.includes(`<loc>${siteUrl}${getToolPath('edit-pdf')}</loc>`) || !sitemap.includes(`<loc>${editBlogUrl}</loc>`)) {
         throw new Error('The Edit PDF or Hindi/Nepali guide URL is missing from the sitemap.');

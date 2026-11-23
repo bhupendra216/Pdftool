@@ -99,7 +99,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
     ],
     notice: 'The Europass CV mode is inspired by the Europass structure. It is not an official Europass template.',
     featuredGuide: {
-      slug: '2026-10-27-job-resume-vs-europass-cv-what-to-include-and-how-to-format-each',
+      slug: 'job-resume-vs-europass-cv',
       title: 'Job Resume vs Europass CV: What to Include and How to Format Each',
       description: 'A practical comparison of a standard job resume and a Europass-style CV: which sections to include, what to leave out, how long each should be, and how to keep the PDF readable by parsers.',
     },

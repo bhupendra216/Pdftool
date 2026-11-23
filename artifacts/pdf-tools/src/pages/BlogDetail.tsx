@@ -1,4 +1,4 @@
-import { useParams, Link } from "wouter";
+import { useParams, Link, Redirect } from "wouter";
 import { useGetBlogPost, useGetTool } from "@workspace/api-client-react";
 import { useSEO } from "@/hooks/use-seo";
 import ReactMarkdown from "react-markdown";
@@ -10,12 +10,19 @@ import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { SITE_NAME } from "@/lib/site-config";
 import { hasDistinctBlogDescription, prepareBlogPostBody } from "@/lib/blog-content";
-import { getToolPath } from "../../../api-server/src/lib/content";
+import { blogPosts, getShortBlogTitle, getToolPath, resolveBlogPostSlug } from "../../../api-server/src/lib/content";
 
 export function BlogDetail() {
   const { slug } = useParams<{ slug: string }>();
   const { data: post, isLoading, isError } = useGetBlogPost(slug);
-  
+  const resolvedSlug = slug ? resolveBlogPostSlug(slug) : slug;
+  const sourcePost = blogPosts.find((candidate) => candidate.slug === post?.slug);
+  const relatedPosts = sourcePost?.relatedSlugs
+    ? sourcePost.relatedSlugs
+        .map((relatedSlug) => blogPosts.find((candidate) => candidate.slug === relatedSlug))
+        .filter((relatedPost) => relatedPost !== undefined)
+    : [];
+
   // Conditionally fetch related tool if it exists
   const { data: relatedTool } = useGetTool(post?.relatedToolSlug || "", {
     query: { enabled: !!post?.relatedToolSlug, queryKey: ["getTool", post?.relatedToolSlug] } as any
@@ -26,6 +33,10 @@ export function BlogDetail() {
     description: post?.excerpt || "Blog post",
     appendSiteName: false,
   });
+
+  if (slug && resolvedSlug !== slug) {
+    return <Redirect to={`/blog/${resolvedSlug}`} />;
+  }
 
   if (isLoading) {
     return (
@@ -90,6 +101,21 @@ export function BlogDetail() {
             {prepareBlogPostBody(post.content, post.title)}
           </ReactMarkdown>
         </div>
+
+        {relatedPosts.length > 0 && (
+          <section aria-labelledby="related-guides-heading" className="mt-12">
+            <h2 id="related-guides-heading" className="text-2xl font-bold mb-4">Related guides</h2>
+            <ul className="list-disc space-y-2 pl-6">
+              {relatedPosts.map((relatedPost) => (
+                <li key={relatedPost.slug}>
+                  <Link href={`/blog/${relatedPost.slug}`}>
+                    {getShortBlogTitle(relatedPost.title)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Related Tool CTA */}
         {relatedTool && (

@@ -11,7 +11,7 @@
       gtag('config', 'G-K58M67QSPV');
     </script>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Google Site Verification -->
     <meta name="google-site-verification" content="af7GlDc9XG1A1njdfnOq7ogGByisCXjIqWqYc-LIHwI" />
@@ -31,7 +31,7 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://pdfkira.com/" />
-    <meta property="og:image" content="https://pdfkira.com/logo.png" />
+    <meta property="og:image" content="https://pdfkira.com/og/logo.webp" />
     <meta property="og:site_name" content="PDFKira" />
 
     <!-- Twitter -->
@@ -41,12 +41,12 @@
       name="twitter:description"
       content="Fast, privacy-first PDF tools online: merge, split, compress, convert (OCR), and edit PDFs with PDFKira."
     />
-    <meta name="twitter:image" content="https://pdfkira.com/logo.png" />
+    <meta name="twitter:image" content="https://pdfkira.com/og/logo.webp" />
 
     <!-- Icons -->
-    <link rel="icon" type="image/png" href="/logo.png" />
-    <link rel="shortcut icon" href="/logo.png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="icon" type="image/webp" href="/logo.webp" />
+    <link rel="shortcut icon" href="/logo.webp" />
+    <link rel="apple-touch-icon" href="/logo.webp" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,11 +71,10 @@
       }
     }
     </script>
-    <script type="module" crossorigin src="/assets/main-Bppd7Qx8.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/vendor-BChUJIop.js">
-    <link rel="modulepreload" crossorigin href="/assets/onnx-DRWce6lU.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-DVz3k7u2.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PDFKira","url":"https://pdfkira.com","logo":"https://pdfkira.com/logo.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@pdfkira.com"}},{"@type":"WebSite","name":"PDFKira","url":"https://pdfkira.com/","potentialAction":{"@type":"SearchAction","target":"https://pdfkira.com/tools?search={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
+    <script type="module" crossorigin src="/assets/main-CkYi8UFQ.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-DVZjjTyE.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-CCAbfZrs.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PDFKira","url":"https://pdfkira.com","logo":"https://pdfkira.com/og/logo.webp","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@pdfkira.com"}},{"@type":"WebSite","name":"PDFKira","url":"https://pdfkira.com/","potentialAction":{"@type":"SearchAction","target":"https://pdfkira.com/tools?search={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
 </head>
 
   <body>
@@ -165,7 +164,7 @@
         if (!root || !fallback) return;
         var observer = new MutationObserver(function () {
           if (root.childNodes.length > 0) {
-            fallback.style.display = 'none';
+            fallback.remove();
             observer.disconnect();
           }
         });

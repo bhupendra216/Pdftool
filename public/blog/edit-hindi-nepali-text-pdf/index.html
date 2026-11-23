@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K58M67QSPV"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-K58M67QSPV');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Edit Hindi and Nepali Text in a PDF | PDFKira</title>
+    <meta name="description" content="Edit selectable Hindi and Nepali Devanagari text in a PDF, choose a supported font, use phonetic input, and understand scan and legacy-font limits." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://pdfkira.com/blog/edit-hindi-nepali-text-pdf" />
+    <meta property="og:title" content="How to Edit Hindi and Nepali Text in a PDF | PDFKira" />
+    <meta property="og:description" content="Edit selectable Hindi and Nepali Devanagari text in a PDF, choose a supported font, use phonetic input, and understand scan and legacy-font limits." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://pdfkira.com/blog/edit-hindi-nepali-text-pdf" />
+    <meta property="og:image" content="https://pdfkira.com/og/logo.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How to Edit Hindi and Nepali Text in a PDF | PDFKira" />
+    <meta name="twitter:description" content="Edit selectable Hindi and Nepali Devanagari text in a PDF, choose a supported font, use phonetic input, and understand scan and legacy-font limits." />
+    <meta name="twitter:url" content="https://pdfkira.com/blog/edit-hindi-nepali-text-pdf" />
+    <meta name="twitter:image" content="https://pdfkira.com/og/logo.webp" />
+    <script id="structured-data-jsonld" type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Edit Hindi and Nepali Text in a PDF","description":"Edit selectable Hindi and Nepali Devanagari text in a PDF, choose a supported font, use phonetic input, and understand scan and legacy-font limits.","author":{"@type":"Organization","name":"PDFKira","url":"https://pdfkira.com"},"publisher":{"@type":"Organization","name":"PDFKira","url":"https://pdfkira.com","logo":{"@type":"ImageObject","url":"https://pdfkira.com/og/logo.webp"}},"datePublished":"2026-11-04T09:00:00.000Z","dateModified":"2026-11-04T09:00:00.000Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://pdfkira.com/blog/edit-hindi-nepali-text-pdf"},"image":"https://pdfkira.com/og/logo.webp"}</script>
+<script id="additional-structured-data-jsonld-1" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"क्या Edit PDF हिंदी और नेपाली देवनागरी पाठ संपादित कर सकता है?","acceptedAnswer":{"@type":"Answer","text":"It can add or edit selectable Hindi and Nepali Devanagari text using its supported fonts. Results depend on whether the source characters are readable and mapped correctly; scans and damaged text need extra steps."}},{"@type":"Question","name":"Which fonts can I use for Devanagari text?","acceptedAnswer":{"@type":"Answer","text":"The editor provides Noto Sans Devanagari, Noto Serif Devanagari, and Mukta. It embeds its editor fonts in the output, but an unavailable source font may be substituted with a closest match."}},{"@type":"Question","name":"OCR PDF से हिंदी या नेपाली स्कैन पढ़ा जा सकता है?","acceptedAnswer":{"@type":"Answer","text":"No. The current OCR PDF page is configured for English only. PDF-to-Word has a separate server OCR path configured for English and Nepali, but not Hindi, and its recognition still needs careful checking."}},{"@type":"Question","name":"Why does copied Devanagari text look different from the page?","acceptedAnswer":{"@type":"Answer","text":"A PDF may have a visible glyph but an unreliable character mapping, especially with a legacy font. Copy a short sample, compare it with the page, and retype text that is damaged rather than treating the extraction as accurate."}},{"@type":"Question","name":"What should I do if a matra or conjunct looks wrong after editing?","acceptedAnswer":{"@type":"Answer","text":"Try one of the supported Devanagari fonts, re-enter the affected word, and review the downloaded PDF against the original. If the characters remain unclear, do not rely on that version until it has been checked."}}]}</script>
+    <link rel="stylesheet" href="/assets/main-CCAbfZrs.css" />
+    <style>#seo-fallback { display: none !important; }</style>
+  </head>
+  <body>
+    <div id="seo-fallback" style="display:block"><main><h1>How to Edit Hindi and Nepali Text in a PDF</h1><article>
+  <div class="article-meta">
+    <time datetime="2026-11-04T09:00:00.000Z">November 4, 2026</time>
+    <span>By PDFKira Team</span>
+    <span>4 min read</span>
+
+  </div>
+  <div class="article-content"><h2>Why Devanagari can look broken in a PDF</h2>
+<p>Devanagari syllables can combine Unicode characters: vowels use matras, and consonants form conjuncts such as <code>क्ष</code>, <code>त्र</code>, and <code>ज्ञ</code>. A PDF needs usable character mappings and a font that shapes the characters correctly. Legacy encodings may not map back to Unicode, while a substituted font may lack glyphs or place matras differently. Problems vary by file; not every Devanagari PDF is affected.</p>
+<p>Edit PDF includes shaping support and three bundled fonts: Noto Sans Devanagari, Noto Serif Devanagari, and Mukta. It embeds editor fonts in the export. If the source font is unavailable, the editor can substitute a closest match and show a notice; review the output because line appearance may change.</p>
+<h2>Check whether the PDF contains text or a scan</h2>
+<p>On a copy, try selecting a word or searching for a phrase. If characters can be selected and pasted into plain text, the page likely has a text layer. If the page behaves like one picture and nothing can be selected, it is likely a scan; the editor cannot select text that is not present.</p>
+<p>Compare a pasted sample with the page. Hindi <code>मुझे यह दस्तावेज़ चाहिए।</code> and Nepali <code>यो कागजात मलाई चाहिन्छ।</code> should remain understandable. Unrelated Latin characters, replacement symbols, or missing matras mean the text is unreliable, even if the page looks normal.</p>
+<h2>Copying and extracting text</h2>
+<p>Extraction depends on character mappings, not just appearance. A PDF may draw a glyph but return a different character when copied. Check conjuncts too: shaping joins or positions glyphs for display, while extracted text needs the underlying Unicode sequence.</p>
+<p><a href="/tools/pdf-to-word">PDF to Word</a> extracts text into Word paragraphs; it does not reconstruct the original page design. A wrong source mapping can carry into the document. Compare words, headings, and matras with the PDF, and keep the original in case extraction is incomplete.</p>
+<h2>OCR limits for Hindi and Nepali</h2>
+<p>The <a href="/tools/ocr-pdf">OCR PDF</a> page loads English (<code>eng</code>) only, so it is not suitable for Hindi or Nepali scans. A separate PDF-to-Word server OCR path is configured for English and Nepali (<code>eng+nep</code>), not Hindi. That configuration does not guarantee accurate Nepali recognition. Proofread every character, matra, and conjunct.</p>
+<h2>Step-by-step editing workflow</h2>
+<ol>
+<li>Save a copy. Select and paste a short phrase, then compare it with the PDF to identify selectable text versus a scan.</li>
+<li>For selectable text, open <a href="/tools/edit-pdf">Edit PDF</a> and inspect the characters. Replace readable text; retype words that are damaged or mapped incorrectly.</li>
+<li>Choose Noto Sans Devanagari, Noto Serif Devanagari, or Mukta. Type with your keyboard or use phonetic input; <code>namaste</code> can produce <code>नमस्ते</code>, and <code>nepal</code> can produce <code>नेपाल</code>. Check spellings yourself.</li>
+<li>Review matras and spacing in the preview, download the copy, then compare it with the original in a PDF viewer. Embedded editor fonts do not guarantee an identical appearance in every viewer.</li>
+<li>Do not use the English-only OCR PDF page for Devanagari. PDF-to-Word server OCR is configured for <code>eng+nep</code> when invoked, but not Hindi; proofread Nepali results and retype only text you can verify.</li>
+</ol>
+<h2>Troubleshooting common problems</h2>
+<p><strong>Garbled text after copying:</strong> Compare with the page. A legacy font such as Preeti or Kantipur may not map to Unicode; the editor warns about known cases. Retype from a reliable visual source instead of trusting unreadable extraction.</p>
+<p><strong>Missing or misplaced matras:</strong> Try a supported font, then inspect the preview and downloaded PDF. Re-enter the word with your keyboard or phonetic input and compare its full spelling.</p>
+<p><strong>A different-looking font:</strong> If the source font is unavailable, read the substitution notice, select a supported font, and review line width and wrapping.</p>
+<p><strong>The page cannot be selected:</strong> It is likely a scan. OCR PDF is English-only; PDF-to-Word’s OCR configuration includes Nepali but not Hindi and may still make errors. Verify OCR against the page.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>क्या Edit PDF हिंदी और नेपाली देवनागरी पाठ संपादित कर सकता है?</h3>
+<p>It can add or edit selectable Hindi and Nepali Devanagari text using its supported fonts. Results depend on whether the source characters are readable and mapped correctly; scans and damaged text need extra steps.</p>
+<h3>Which fonts can I use for Devanagari text?</h3>
+<p>The editor provides Noto Sans Devanagari, Noto Serif Devanagari, and Mukta. It embeds its editor fonts in the output, but an unavailable source font may be substituted with a closest match.</p>
+<h3>OCR PDF से हिंदी या नेपाली स्कैन पढ़ा जा सकता है?</h3>
+<p>No. The current OCR PDF page is configured for English only. PDF-to-Word has a separate server OCR path configured for English and Nepali, but not Hindi, and its recognition still needs careful checking.</p>
+<h3>Why does copied Devanagari text look different from the page?</h3>
+<p>A PDF may have a visible glyph but an unreliable character mapping, especially with a legacy font. Copy a short sample, compare it with the page, and retype text that is damaged rather than treating the extraction as accurate.</p>
+<h3>What should I do if a matra or conjunct looks wrong after editing?</h3>
+<p>Try one of the supported Devanagari fonts, re-enter the affected word, and review the downloaded PDF against the original. If the characters remain unclear, do not rely on that version until it has been checked.</p>
+<h2>Conclusion</h2>
+<p>Start by checking whether the PDF has selectable Unicode text or only a scanned image. Edit readable text with a supported Devanagari font, retype characters that are demonstrably damaged, and verify the downloaded PDF against the source. OCR PDF is English-only today; PDF-to-Word’s OCR configuration includes Nepali but not Hindi, and neither configuration promises perfect recognition. Keep the original file and use only text you can confirm.</p>
+</div>
+  <section aria-labelledby="related-guides-heading"><h2 id="related-guides-heading">Related guides</h2><ul><li><a href="/blog/pdf-editor-tools">PDF Editor Tools for Editing PDFs</a></li><li><a href="/blog/convert-scanned-pdf-to-word">Convert Scanned Documents to...</a></li><li><a href="/blog/extract-text-from-pdf">Extract Text from a PDF</a></li></ul></section>
+  <section><h2>Try a PDF tool</h2><ul><li><a href="/tools/ocr-pdf">OCR PDF</a> — Make scanned PDFs searchable with private, browser-based OCR.</li><li><a href="/tools/edit-pdf">Edit PDF</a> — Replace, add, or visually delete PDF text and download your edited file in your browser.</li><li><a href="/tools/sign-pdf">Sign PDF</a> — Draw, type, or upload a signature and place it on a PDF in your browser.</li></ul></section>
+  <footer>
+    <p>Published: <time datetime="2026-11-04T09:00:00.000Z">November 4, 2026</time></p>
+
+    <nav aria-label="Article navigation">
+      <a href="/blog">← All Articles</a>
+      <a href="/tools">Try Our PDF Tools →</a>
+    </nav>
+  </footer>
+</article></main></div>
+    <div id="root"></div>
+    <script type="module" src="/assets/main-CkYi8UFQ.js"></script>
+
+    <script>
+      (function () {
+        var root = document.getElementById('root');
+        var fallback = document.getElementById('seo-fallback');
+        if (!root || !fallback) return;
+        var observer = new MutationObserver(function () {
+          if (root.childNodes.length > 0) {
+            fallback.remove();
+            observer.disconnect();
+          }
+        });
+        observer.observe(root, { childList: true });
+      })();
+    </script>
+    <noscript><style>#seo-fallback { display: block !important; }</style></noscript>
+  </body>
+</html>
