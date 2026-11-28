@@ -39,6 +39,7 @@ const DownloadPdfPage = lazy(() => import('@/pages/download-pdf'));
 const CompareIlovepdfVsSmallpdfVsPdfkiraPage = lazy(() => import('@/pages/compare-ilovepdf-vs-smallpdf-vs-pdfkira'));
 const DirtyPdfPage = lazy(() => import('@/pages/dirty-pdf'));
 const ResumeBuilderPage = lazy(() => import('@/pages/resume-builder'));
+const Reviews = lazy(() => import('@/pages/Reviews').then((mod) => ({ default: mod.Reviews })));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -82,6 +83,7 @@ function Router() {
         <Route path="/privacy" component={Privacy} />
         <Route path="/terms" component={Terms} />
         <Route path="/contact" component={Contact} />
+        <Route path="/reviews" component={Reviews} />
         <Route path="/compare/ilovepdf-vs-smallpdf-vs-pdfkira" component={CompareIlovepdfVsSmallpdfVsPdfkiraPage} />
         <Route path="/ai-jobs" component={AiJobs} />
         <Route path="/admin/login" component={AdminLogin} />

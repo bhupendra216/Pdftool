@@ -26,6 +26,7 @@
     "dotenv": "^17.4.2",
     "drizzle-orm": "catalog:",
     "express": "^5.2.1",
+    "express-rate-limit": "^8.7.5",
     "heic-convert": "latest",
     "jimp": "^1.6.1",
     "multer": "^1.4.5-lts.1",
@@ -36,7 +37,8 @@
     "potrace": "^2.1.8",
     "regenerator-runtime": "^0.13.11",
     "sharp": "^0.35.5",
-    "tesseract.js": "^4.1.1"
+    "tesseract.js": "^4.1.1",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",

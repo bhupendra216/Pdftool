@@ -6,8 +6,13 @@ import { logger } from "./lib/logger";
 import { getClientIp } from "./lib/admin-auth";
 import { recordAnalyticsEvent } from "./lib/admin-store";
 import downloadPdfRouter from "./routes/download-pdf";
+import reviewsRouter from "./routes/reviews";
 
 const app: Express = express();
+
+// Behind a Render reverse proxy, trust one proxy hop. Use 2 if Vercel rewrites
+// add another proxy hop; verify with req.ip before changing this value.
+app.set("trust proxy", 1);
 
 app.use(
   pinoHttp({
@@ -29,6 +34,30 @@ app.use(
   }),
 );
 app.use(cors());
+
+const reviewsAllowedOrigins = [
+  "https://pdfkira.com",
+  "https://www.pdfkira.com",
+  ...(process.env.NODE_ENV !== "production"
+    ? ["http://localhost:5173", "http://localhost:3000"]
+    : []),
+];
+
+app.use(
+  "/api/reviews",
+  cors({
+    origin(origin, callback) {
+      if (!origin || reviewsAllowedOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+      callback(new Error("Origin not allowed"));
+    },
+    methods: ["GET", "POST", "OPTIONS"],
+  }),
+  reviewsRouter,
+);
+
 // Increase body size limit to allow receiving base64-encoded PDF payloads from the editor
 app.use(express.json({ limit: '60mb' }));
 app.use(express.urlencoded({ extended: true, limit: '60mb' }));

@@ -10,7 +10,13 @@ if (!process.env.DATABASE_URL) {
   );
 }
 
-export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const databaseUrl = process.env.DATABASE_URL;
+const isLocalDatabase = /localhost|127\.0\.0\.1/i.test(databaseUrl);
+
+export const pool = new Pool({
+  connectionString: databaseUrl,
+  ...(!isLocalDatabase ? { ssl: { rejectUnauthorized: false } } : {}),
+});
 export const db = drizzle(pool, { schema });
 
 export * from "./schema";

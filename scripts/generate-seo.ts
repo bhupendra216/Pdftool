@@ -978,6 +978,12 @@ function getStaticPages() {
       },
     },
     {
+      path: '/reviews',
+      title: 'Reviews | PDFKira',
+      description: 'Read community reviews of PDFKira and share your experience with our free PDF tools.',
+      body: '<p>Read approved community feedback and share your experience using PDFKira.</p>',
+    },
+    {
       path: '/contact',
       title: 'Contact Us',
       description: 'Contact PDFKira for support, feedback, or business inquiries.',
