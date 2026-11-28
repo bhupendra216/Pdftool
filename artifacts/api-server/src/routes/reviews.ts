@@ -141,7 +141,7 @@ router.post("/", postLimiter, async (req, res): Promise<void> => {
 
     res.status(201).json({
       ok: true,
-      message: "Thanks! Your review will appear after moderation.",
+      message: "Thank you for your review!",
     });
   } catch (error) {
     logger.error({ err: error }, "Could not save review");

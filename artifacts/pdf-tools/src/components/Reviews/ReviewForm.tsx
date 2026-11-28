@@ -50,6 +50,7 @@ export function ReviewForm() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [cooldown, setCooldown] = useState(false);
   const turnstileContainer = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | undefined>(undefined);
 
@@ -122,7 +123,9 @@ export function ReviewForm() {
       }
 
       setStatus("success");
-      setMessage(payload.message || "Thanks! Your review will appear after moderation.");
+      setMessage(payload.message || "Thank you for your review!");
+      setCooldown(true);
+      window.setTimeout(() => setCooldown(false), 3_000);
       setName("");
       setRating(0);
       setComment("");
@@ -228,7 +231,7 @@ export function ReviewForm() {
       <Button
         type="submit"
         className="w-full"
-        disabled={status === "submitting" || !siteKey || !turnstileToken}
+        disabled={status === "submitting" || cooldown || !siteKey || !turnstileToken}
       >
         {status === "submitting" ? "Submitting..." : "Submit review"}
       </Button>

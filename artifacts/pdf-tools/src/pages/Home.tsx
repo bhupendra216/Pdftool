@@ -10,6 +10,8 @@ import { FaqSection } from "@/components/shared/FaqSection";
 import { ArrowRight, Search, ShieldCheck, Zap, HeartHandshake } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getToolPath, tools as toolCatalog } from "../../../api-server/src/lib/content";
+import { useReviewSummary } from "@/hooks/useReviewsData";
+import { ReviewStars } from "@/components/Reviews/ReviewStars";
 
 const categoryGroups = [
   { id: "pdf-editing", name: "Edit PDF", icon: "✏️", slugs: ["edit-pdf", "delete-pages", "organize-pdf", "rotate-pdf"] },
@@ -37,6 +39,7 @@ export function Home() {
   const { data: tools, isLoading: loadingTools } = useListTools();
   const { data: posts } = useListBlogPosts();
   const { data: faqs, isLoading: loadingFaqs } = useListFaqs();
+  const { data: reviewData, loading: reviewsLoading, error: reviewsError } = useReviewSummary(15_000);
 
   const catalogTools = Array.isArray(tools) && tools.length > 0 ? tools : toolCatalog;
   const visibleTools = catalogTools.filter((tool) => tool.status === "available");
@@ -68,6 +71,29 @@ export function Home() {
 
   return (
     <div className="flex flex-col">
+      <div className="container mx-auto flex min-h-9 items-center px-4 md:px-6">
+        <Link
+          href="/reviews"
+          aria-label={
+            reviewData && reviewData.count > 0
+              ? `Reviews: average rating ${reviewData.average.toFixed(1)} out of 5 from ${reviewData.count} reviews, open reviews page`
+              : undefined
+          }
+          className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-sm text-xs text-muted-foreground transition-colors hover:text-foreground hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:text-sm"
+        >
+          {!reviewsLoading && !reviewsError && reviewData?.count === 0 ? (
+            <span>Reviews: Be the first to review</span>
+          ) : reviewData && !reviewsError && reviewData.count > 0 ? (
+            <>
+              <span>Reviews:</span>
+              <ReviewStars rating={Math.round(reviewData.average)} decorative />
+              <span>{reviewData.average.toFixed(1)} ({reviewData.count})</span>
+            </>
+          ) : (
+            <span>Reviews</span>
+          )}
+        </Link>
+      </div>
       <section className="border-b border-border bg-background">
         <div className="container mx-auto px-4 py-14 md:px-6 md:py-20">
           <div className="mx-auto max-w-4xl text-center">
