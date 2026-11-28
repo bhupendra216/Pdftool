@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSEO } from "@/hooks/use-seo";
 import { Link } from "wouter";
 import { useListTools, useListBlogPosts, useListFaqs } from "@workspace/api-client-react";
@@ -10,7 +10,6 @@ import { FaqSection } from "@/components/shared/FaqSection";
 import { ArrowRight, Search, ShieldCheck, Zap, HeartHandshake } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getToolPath, tools as toolCatalog } from "../../../api-server/src/lib/content";
-import { resolvedApiBase } from "@/lib/api-base";
 
 const categoryGroups = [
   { id: "pdf-editing", name: "Edit PDF", icon: "✏️", slugs: ["edit-pdf", "delete-pages", "organize-pdf", "rotate-pdf"] },
@@ -38,29 +37,6 @@ export function Home() {
   const { data: tools, isLoading: loadingTools } = useListTools();
   const { data: posts } = useListBlogPosts();
   const { data: faqs, isLoading: loadingFaqs } = useListFaqs();
-  const [reviewSummary, setReviewSummary] = useState<{ count: number; average: number } | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    void fetch(`${resolvedApiBase}/api/reviews`)
-      .then(async (response) => {
-        if (!response.ok) return null;
-        return await response.json() as { count?: number; average?: number };
-      })
-      .then((payload) => {
-        if (!cancelled && payload && typeof payload.count === "number" && payload.count > 0) {
-          setReviewSummary({
-            count: payload.count,
-            average: typeof payload.average === "number" ? payload.average : 0,
-          });
-        }
-      })
-      .catch(() => undefined);
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const catalogTools = Array.isArray(tools) && tools.length > 0 ? tools : toolCatalog;
   const visibleTools = catalogTools.filter((tool) => tool.status === "available");
@@ -221,25 +197,6 @@ export function Home() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="border-y border-border bg-card py-10 md:py-14">
-        <div className="container mx-auto flex flex-col items-start justify-between gap-5 px-4 md:flex-row md:items-center md:px-6">
-          <div>
-            <h2 className="text-2xl font-bold md:text-3xl">What users say</h2>
-            {reviewSummary ? (
-              <p className="mt-2 text-muted-foreground">
-                <span className="mr-2 text-yellow-500" aria-hidden="true">★★★★★</span>
-                {reviewSummary.average.toFixed(1)} average from {reviewSummary.count} review{reviewSummary.count === 1 ? "" : "s"}
-              </p>
-            ) : (
-              <p className="mt-2 text-muted-foreground">Share feedback after using PDFKira.</p>
-            )}
-          </div>
-          <Button asChild variant="outline">
-            <Link href="/reviews">Write a review <ArrowRight className="ml-1 h-4 w-4" /></Link>
-          </Button>
         </div>
       </section>
 
