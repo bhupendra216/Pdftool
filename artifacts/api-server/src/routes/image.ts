@@ -104,7 +104,8 @@ router.post("/convert-image", (req, res, next) => {
       file = { ...file, buffer: pngBuffer, mimetype: "image/png", originalname: file.originalname.replace(/\.(heic|heif)$/i, ".png") } as Express.Multer.File;
     } catch (err) {
       console.error("HEIC decode failed", err);
-      res.status(500).json({ error: "Unable to decode HEIC image" });
+      const message = err instanceof Error ? err.message : String(err);
+      res.status(500).json({ error: `Unable to decode HEIC image: ${message}` });
       return;
     }
   }

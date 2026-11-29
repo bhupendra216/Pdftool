@@ -96,6 +96,7 @@
     "bidi-js": "^1.1.0",
     "file-saver": "^2.0.5",
     "harfbuzzjs": "^1.6.4",
+    "heic-to": "^1.6.7",
     "heic2any": "^0.0.4",
     "jszip": "^3.10.0",
     "katex": "^0.16.47",

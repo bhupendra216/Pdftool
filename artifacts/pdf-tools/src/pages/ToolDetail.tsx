@@ -70,7 +70,8 @@ type UploadConfig = {
 
 const stripExtension = (filename: string) => filename.replace(/\.[^/.]+$/, "");
 
-type BatchItemStatus = "pending" | "converting" | "done" | "failed";
+type BatchItemStatus = "preparing" | "pending" | "converting" | "done" | "failed";
+const heicDecodeCache = new WeakMap<File, Map<string, Promise<File>>>();
 
 type ImageBatchItem = {
   file: File;
@@ -636,6 +637,7 @@ export function ToolDetail(props?: any) {
   const actionLabel = actionLabelBySlug[tool?.slug ?? ""] ?? "Process PDF";
 
   const buttonLabel = status === "options" ? actionLabel : "Process";
+  const isProcessing = status === "processing";
   const selectedPageCount = pdfPages.filter((page) => page.selected).length;
   const uploadHintBySlug: Record<string, string> = {
     "image-converter": "Upload up to 100 image files at once to convert them in a batch.",
@@ -1114,20 +1116,96 @@ export function ToolDetail(props?: any) {
     return postFormDataForBlob(apiUrl("/api/convert-image"), formData, "Image conversion");
   };
 
+  const isHeicByNameOrType = (file: File) => {
+    const name = file.name.toLowerCase();
+    const type = (file.type || "").toLowerCase();
+    return name.endsWith(".heic") || name.endsWith(".heif") || type.includes("heic") || type.includes("heif");
+  };
+
+  const decodeHeicInBrowser = async (file: File, targetType: "image/png" | "image/jpeg" | "image/webp", quality: number): Promise<File> => {
+    try {
+      const { heicTo, isHeic } = await import("heic-to");
+      if (!(await isHeic(file)) && !isHeicByNameOrType(file)) return file;
+
+      const blob = await heicTo({ blob: file, type: targetType, quality });
+      const extension = targetType === "image/png" ? ".png" : targetType === "image/webp" ? ".webp" : ".jpg";
+      return new File([blob], file.name.replace(/\.(heic|heif)$/i, extension), {
+        type: targetType,
+        lastModified: file.lastModified,
+      });
+    } catch (error) {
+      const errorName = error instanceof Error ? error.name : "UnknownError";
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error("HEIC browser decode failed:", errorName, errorMessage);
+      throw error;
+    }
+  };
+
+  const resolveHeicInput = (
+    file: File,
+    targetType: "image/png" | "image/jpeg" | "image/webp" = "image/png",
+    quality = 0.92,
+  ): Promise<File> => {
+    let fileCache = heicDecodeCache.get(file);
+    if (!fileCache) {
+      fileCache = new Map();
+      heicDecodeCache.set(file, fileCache);
+    }
+    const cacheKey = `${targetType}:${quality}`;
+    const cached = fileCache.get(cacheKey);
+    if (cached) return cached;
+
+    const decodePromise = (async () => {
+      try {
+        return await decodeHeicInBrowser(file, targetType, quality);
+      } catch (browserError) {
+        try {
+          const blob = await convertImageOnServer(file, "png");
+          return new File([blob], file.name.replace(/\.(heic|heif)$/i, ".png"), {
+            type: "image/png",
+            lastModified: file.lastModified,
+          });
+        } catch (serverError) {
+          const browserMessage = browserError instanceof Error ? browserError.message : String(browserError);
+          const serverMessage = serverError instanceof Error ? serverError.message : String(serverError);
+          throw new Error(`HEIC browser decode failed: ${browserMessage}; HEIC server fallback failed: ${serverMessage}`);
+        }
+      }
+    })();
+
+    fileCache.set(cacheKey, decodePromise);
+    void decodePromise.catch(() => {
+      if (fileCache?.get(cacheKey) === decodePromise) fileCache.delete(cacheKey);
+    });
+    return decodePromise;
+  };
+
+  const getHeicTargetType = (outFormat: string): "image/png" | "image/jpeg" | "image/webp" =>
+    outFormat === "jpg" || outFormat === "jpeg" ? "image/jpeg" : outFormat === "webp" ? "image/webp" : "image/png";
+
   // Convert an image locally using canvas to avoid roundtrip to server for common raster formats.
   const convertImageOnClient = async (fileToConvert: File, outFormat: string): Promise<{ blob: Blob; filename: string }> => {
+    const source = await resolveHeicInput(fileToConvert, getHeicTargetType(outFormat), 0.92);
+
     // For SVG output (vector), fallback to server-side conversion because canvas cannot produce proper SVG.
     if (outFormat === "svg" || outFormat === "bmp" || outFormat === "gif") {
-      const blob = await convertImageOnServer(fileToConvert, outFormat, svgMode);
+      const blob = await convertImageOnServer(source, outFormat, svgMode);
       return { blob, filename: `${stripExtension(fileToConvert.name)}.${getImageOutputExtension(outFormat)}` };
     }
 
     const mime = outFormat === "png" ? "image/png" : outFormat === "webp" ? "image/webp" : "image/jpeg";
     const ext = outFormat;
 
-    const bitmap = await createImageBitmap(fileToConvert);
+    if (source !== fileToConvert && source.type === mime) {
+      return {
+        blob: source,
+        filename: `${stripExtension(fileToConvert.name)}.${getImageOutputExtension(outFormat)}`,
+      };
+    }
+
+    const bitmap = await createImageBitmap(source);
     try {
-      const orientation = await readExifOrientation(fileToConvert);
+      const orientation = source === fileToConvert ? await readExifOrientation(source) : 1;
       const srcW = bitmap.width;
       const srcH = bitmap.height;
 
@@ -1791,32 +1869,13 @@ export function ToolDetail(props?: any) {
   };
 
   const prepareSingleImagePreview = async (file: File) => {
-    const isHeic = (f: File) => {
-      const name = f.name.toLowerCase();
-      const type = (f.type || "").toLowerCase();
-      return name.endsWith(".heic") || name.endsWith(".heif") || type.includes("heic") || type.includes("heif");
-    };
-
     let fileForPreview = file;
-    if (isHeic(file)) {
-      try {
-        const form = new FormData();
-        form.append("files", file);
-        form.append("outputFormat", "png");
-        const previewRes = await fetch(apiUrl("/api/convert-image"), { method: "POST", body: form });
-        if (previewRes.ok) {
-          const blob = await previewRes.blob();
-          fileForPreview = new File([blob], file.name.replace(/\.(heic|heif)$/i, ".png"), { type: "image/png", lastModified: file.lastModified });
-        } else {
-          console.error("HEIC preview conversion failed", await previewRes.text().catch(() => null));
-          setErrorMessage("Unable to generate preview for HEIC/HEIF file. You can still try converting the file.");
-          fileForPreview = file;
-        }
-      } catch (err) {
-        console.error("HEIC preview error", err);
-        setErrorMessage("Unable to generate preview for HEIC/HEIF file. You can still try converting the file.");
-        fileForPreview = file;
-      }
+    try {
+      fileForPreview = await resolveHeicInput(file, "image/jpeg", 0.7);
+    } catch (err) {
+      console.error("HEIC preview error", err);
+      setErrorMessage("Unable to generate preview for HEIC/HEIF file. You can still try converting the file.");
+      fileForPreview = file;
     }
 
     resetImagePreviewState();
@@ -1850,11 +1909,11 @@ export function ToolDetail(props?: any) {
     img.src = url;
   };
 
-  const syncImageBatchItems = (nextFiles: File[]) => {
+  const syncImageBatchItems = (nextFiles: File[], itemStatus: BatchItemStatus = "pending") => {
     setImageBatchItems(
       nextFiles.map((file) => ({
         file,
-        status: "pending" as BatchItemStatus,
+        status: itemStatus,
         error: null,
       })),
     );
@@ -1870,16 +1929,18 @@ export function ToolDetail(props?: any) {
         setErrorMessage(null);
       }
       setFiles(limitedFiles);
+      syncImageBatchItems(limitedFiles, "preparing");
       setPdfPages([]);
       setTotalPages(null);
       setPageRangeError(null);
+      setStatus("options");
+      await new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
       if (limitedFiles.length === 1) {
         await prepareSingleImagePreview(limitedFiles[0]);
       } else {
         resetImagePreviewState();
-        syncImageBatchItems(limitedFiles);
       }
-      setStatus("options");
+      setImageBatchItems((prev) => prev.map((item) => item.status === "preparing" ? { ...item, status: "pending" } : item));
       return;
     }
 
@@ -2114,11 +2175,13 @@ export function ToolDetail(props?: any) {
 
             setImageBatchItems((prev) => prev.map((item, index) => (index === currentIndex ? { ...item, status: "converting", error: null } : item)));
             setProgressStage(`Converting ${processedCount + 1} of ${totalFiles}...`);
+            await new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
 
             try {
               let converted: { blob: Blob; filename?: string; outputName?: string };
               if (["svg", "bmp", "gif"].includes(outputFormat)) {
-                const blobResult = await convertImageOnServer(currentFile, outputFormat, svgMode);
+                const source = await resolveHeicInput(currentFile, getHeicTargetType(outputFormat), 0.92);
+                const blobResult = await convertImageOnServer(source, outputFormat, svgMode);
                 const resolvedName = `${stripExtension(currentFile.name)}.${getImageOutputExtension(outputFormat)}`;
                 converted = { blob: blobResult, outputName: resolvedName };
               } else {
@@ -2133,7 +2196,11 @@ export function ToolDetail(props?: any) {
               });
               setImageBatchItems((prev) => prev.map((item, index) => (index === currentIndex ? { ...item, status: "done", error: null, blob: converted.blob, outputName: converted.outputName || converted.filename } : item)));
             } catch (error: any) {
-              const message = "Could not convert this image. Please try again.";
+              console.error("Image conversion failed:", currentFile.name, error);
+              const isHeicFailure = isHeicByNameOrType(currentFile) || /HEIC/i.test(error instanceof Error ? error.message : String(error));
+              const message = isHeicFailure
+                ? "Could not decode this HEIC file. Try re-exporting it as JPEG from your Photos app."
+                : "Could not convert this image. Please try again.";
               failedItems.push({ fileName: currentFile.name, message });
               setImageBatchItems((prev) => prev.map((item, index) => (index === currentIndex ? { ...item, status: "failed", error: message } : item)));
             }
@@ -2231,7 +2298,11 @@ export function ToolDetail(props?: any) {
         blob = await editPdfOnClient(files[0], pagesToDelete);
         outputName = stripExtension(files[0].name) + "-edited.pdf";
       } else if (tool.slug === "image-converter") {
-        blob = await convertImageOnServer(files[0], outputFormat, svgMode);
+        const source = await resolveHeicInput(files[0], getHeicTargetType(outputFormat), 0.92);
+        const isDirectRasterOutput = ["png", "jpg", "jpeg", "webp"].includes(outputFormat);
+        blob = isDirectRasterOutput && source !== files[0] && source.type === getHeicTargetType(outputFormat)
+          ? source
+          : await convertImageOnServer(source, outputFormat, svgMode);
         const baseName = stripExtension(files[0].name);
         const ext = getImageOutputExtension(outputFormat);
         outputName = `${baseName}.${ext}`;
@@ -2593,11 +2664,11 @@ export function ToolDetail(props?: any) {
                   </p>
 
                   <div className="flex-1">
-                    {tool.slug === "image-converter" && files.length > 1 ? (
+                    {tool.slug === "image-converter" && imageBatchItems.length > 0 ? (
                       <div className="w-full space-y-3 mt-8">
                         <div className="flex items-center justify-between gap-3">
                           <h4 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider">
-                            Batch queue ({files.length})
+                            Conversion queue ({files.length})
                           </h4>
                           <Badge variant="secondary" className="rounded-full border border-border/60 bg-background/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                             Up to 30 files
@@ -2610,9 +2681,10 @@ export function ToolDetail(props?: any) {
                               ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                               : item.status === "failed"
                               ? "border-destructive/20 bg-destructive/10 text-destructive"
-                              : item.status === "converting"
+                              : item.status === "converting" || item.status === "preparing"
                               ? "border-primary/20 bg-primary/10 text-primary"
                               : "border-border/70 bg-background/80 text-muted-foreground";
+                            const statusLabel = item.status === "preparing" ? "Preparing" : item.status === "converting" ? "Converting..." : item.status;
 
                             return (
                               <div key={`${item.file.name}-${index}`} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/70 bg-card/90 p-3 shadow-sm">
@@ -2628,7 +2700,7 @@ export function ToolDetail(props?: any) {
                                 </div>
                                 <div className="flex items-center gap-2">
                                   <Badge variant="outline" className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] ${statusTone}`}>
-                                    {item.status}
+                                    {statusLabel}
                                   </Badge>
                                   <Button
                                     variant="ghost"
@@ -3041,7 +3113,7 @@ export function ToolDetail(props?: any) {
                     <Button
                       onClick={handleProcess}
                       className="w-full rounded-xl h-12 text-lg shadow-md shadow-primary/20"
-                      disabled={!canProcess}
+                      disabled={!canProcess || (tool.slug === "image-converter" && isProcessing)}
                     >
                       {buttonLabel}
                     </Button>
@@ -3554,6 +3626,18 @@ export function ToolDetail(props?: any) {
                   )}
                   <Progress aria-label="Conversion progress" value={progress} className="h-3 mb-4" />
                   <p className="text-center text-sm font-medium text-muted-foreground">{progress}% complete</p>
+                  {tool.slug === "image-converter" && imageBatchItems.length > 0 && (
+                    <div className="mt-6 space-y-2" aria-live="polite">
+                      {imageBatchItems.map((item, index) => (
+                        <div key={`${item.file.name}-${index}`} className="flex items-center justify-between gap-3 rounded-xl border border-border/70 bg-card/80 px-3 py-2">
+                          <span className="truncate text-sm text-foreground" title={item.file.name}>{item.file.name}</span>
+                          <span className={`shrink-0 text-xs font-medium ${item.status === "converting" || item.status === "preparing" ? "text-primary" : "text-muted-foreground"}`}>
+                            {item.status === "preparing" ? "Preparing" : item.status === "converting" ? "Converting..." : item.status}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   <div className="mt-6 grid gap-3 sm:grid-cols-3">
                     {[
                       tool.slug === "compress-pdf" ? "Analyzing document" : "Preparing source",
