@@ -13,9 +13,11 @@
     "test:jpg-to-pdf": "pnpm run build && node --test test/jpg-to-pdf.test.mjs",
     "test:pdf-operations": "pnpm run build && node --test test/office-pdf-operations.test.mjs",
     "test:watermark": "pnpm run build && node --test test/watermark-pdf.test.mjs",
+    "test:research-paper": "node --test test/research-paper.test.ts",
     "test:word-to-pdf": "pnpm run build && node --test test/word-to-pdf.test.mjs test/word-to-pdf-unavailable.test.mjs"
   },
   "dependencies": {
+    "@napi-rs/canvas": "^1.0.11",
     "@pdf-lib/fontkit": "^1.1.1",
     "@workspace/api-zod": "workspace:*",
     "@workspace/db": "workspace:*",

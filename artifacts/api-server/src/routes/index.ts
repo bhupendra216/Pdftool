@@ -17,6 +17,7 @@ import adminRouter from "./admin";
 import aiJobsRouter from "./ai-jobs";
 import downloadPdfRouter from "./download-pdf";
 import searchPdfsRouter from "./search-pdfs";
+import researchPaperRouter from "./research-paper";
 
 const router: IRouter = Router();
 
@@ -38,5 +39,6 @@ router.use(adminRouter);
 router.use(aiJobsRouter);
 router.use(downloadPdfRouter);
 router.use(searchPdfsRouter);
+router.use(researchPaperRouter);
 
 export default router;
